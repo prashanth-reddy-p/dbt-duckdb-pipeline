@@ -40,7 +40,6 @@ models:
         description: Search role (search_term).
       - name: postings
         description: Postings counted for the role that month.
-
   - name: monthly_summary
     description: Monthly summary of job postings; one row per month.
     config:
@@ -53,11 +52,11 @@ models:
         data_tests:
           - not_null
           - unique
-      - name: total_postings
+      - name: total_posts
         description: All postings that month (summed from jobs_per_month).
-      - name: remote_postings
+      - name: remote_posts
         description: Postings flagged remote that month.
-      - name: pct_remote
+      - name: percentage_remote
         description: Share of the month's postings flagged remote, percent.
 
   - name: top_locations
@@ -74,3 +73,4 @@ models:
           - unique
       - name: postings
         description: Postings counted for the location.
+  
