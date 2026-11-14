@@ -11,7 +11,7 @@ remote_jobs as (
     group by month
 )
 
-select totals.month as nonth,
+select totals.month as month,
     totals.total_posts_per_month as total_posts, 
     remote_jobs.remote_jobs as remote_posts,
     round((remote_posts/total_posts)*100,2) as percentage_remote

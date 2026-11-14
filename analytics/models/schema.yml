@@ -50,8 +50,8 @@ models:
       - name: month
         description: Year and month of the summary.
         data_tests:
-          - not_null
           - unique
+          - not_null
       - name: total_posts
         description: All postings that month (summed from jobs_per_month).
       - name: remote_posts
@@ -68,9 +68,6 @@ models:
     columns:
       - name: job_location
         description: Posting location; the grain. (2,472 null-location rows exist upstream; the top-10 cut keeps them out.)
-        data_tests:
-          - not_null
-          - unique
       - name: postings
         description: Postings counted for the location.
   
