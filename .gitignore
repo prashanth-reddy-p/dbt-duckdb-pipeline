@@ -12,3 +12,4 @@ wheels/
 *.duckdb
 logs/
 data/
+analytics/ci/.user.yml
