@@ -17,12 +17,8 @@ jobs:
           version: "0.11.28"
           enable-cache: true
       - run: uv sync --locked
-      - name: Show what CI actually installed
-        run: |
-          git rev-parse HEAD
-          uv --version
-          uv pip list | grep -i dbt
-          uv run python -c "import dbt.artifacts.schemas.base as b; print('ArtifactMixin' in dir(b))"
+      - name: Find which package owns base.py
+        run: grep -l "artifacts/schemas/base.py" .venv/lib/python3.12/site-packages/*.dist-info/RECORD
       - run: uv run python scripts/download_data.py
       - run: uv run dbt build --profiles-dir ../ci
         working-directory: analytics
