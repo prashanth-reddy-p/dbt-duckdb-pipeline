@@ -13,7 +13,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v5
-      - run: uv sync
+        with:
+          version: "0.11.28"
+          enable-cache: true
+      - run: uv sync --locked
       - run: uv run python scripts/download_data.py
       - run: uv run dbt build --profiles-dir ../ci
         working-directory: analytics
@@ -22,3 +25,9 @@ jobs:
           gh release upload warehouse data/prod.duckdb --clobber
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Show what CI actually installed
+        run: |
+          git rev-parse HEAD
+          uv --version
+          uv pip list | grep -i dbt
+          uv run python -c "import dbt.artifacts.schemas.base as b; print('ArtifactMixin' in dir(b))"
